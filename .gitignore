@@ -1,0 +1,38 @@
+# Datasets and downloaded data
+data/
+datasets/
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.xlsx
+*.zip
+
+# Python caches and generated metadata
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Credentials and local secrets
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+*.pem
+*.key
