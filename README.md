@@ -1,28 +1,67 @@
 # Stock Price Predictor
 
-Predict the next trading session's adjusted closing price for `RELIANCE.NS` using linear regression and historical Yahoo Finance data. The notebook engineers close, 5-day and 20-day moving averages, and daily return features. It evaluates a chronological 80/20 holdout against a last-close baseline.
+An interactive Streamlit dashboard for exploring Yahoo Finance adjusted closing
+prices and predicting the next trading session with the same Linear Regression
+method used in `project.ipynb`.
 
-## Setup and use
+The model uses the adjusted close, 5- and 20-session moving averages, and
+one-session return to estimate the next adjusted close. Evaluation uses a
+chronological 80/20 holdout and compares Linear Regression with a last-close
+baseline. The application refits only on observations available before each
+prediction; later holdout values are not used in training.
 
-Use Python with Jupyter Notebook or Google Colab. From this project directory, install the listed dependencies:
+## Run locally
 
-```bash
+Python 3.10 or later is recommended. From this project directory:
+
+```powershell
 python -m pip install -r requirements.txt
+streamlit run app.py
 ```
 
-Open `project.ipynb` and run its cells. An internet connection is needed to retrieve price history from Yahoo Finance. The notebook downloads data for `RELIANCE.NS` from 2020-01-01 through 2025-12-31; the end date is exclusive. No dataset is bundled.
+In the sidebar, enter a ticker (the default is `RELIANCE.NS`), choose a
+historical date range, and select **Update dashboard**. Yahoo Finance data is
+retrieved on demand and cached for up to six hours. An internet connection is
+required; data is not bundled with the project.
 
-## Recorded results
+The original notebook can still be run separately:
 
-The notebook's saved outputs report these chronological holdout metrics:
+```powershell
+jupyter notebook project.ipynb
+```
 
-| Model | MAE (INR) | RMSE (INR) | R² |
-|---|---:|---:|---:|
-| Linear regression | 12.40 | 16.45 | 0.978 |
-| Last-close baseline | 12.39 | 16.40 | 0.978 |
+## Deploy on Streamlit Community Cloud
 
-The saved forecast uses data through 2025-12-31 and estimates an adjusted close of INR 1,562.20 for the next trading session. These are the notebook's recorded outputs, not a current forecast. The notebook also contains the actual-versus-predicted chart. Results can differ when rerun because the price history is fetched from an external data provider.
+1. Publish this project folder to a GitHub repository when ready.
+2. In [Streamlit Community Cloud](https://share.streamlit.io/), create an app
+   from the repository and select `app.py` as the entry point (or use the
+   project-relative path if the project is nested in a larger repository).
+3. Deploy. Cloud reads dependencies from this folder's `requirements.txt`.
+   No credentials or local dataset files are needed.
+
+The deployed app needs outbound network access to Yahoo Finance. Provider
+availability, rate limits, and ticker coverage can affect data retrieval. The
+dashboard reports unavailable or insufficient data rather than fabricating a
+forecast.
+
+## Results and interpretation
+
+The dashboard displays two distinct kinds of results:
+
+- **Current dashboard results:** fetched prices, selected-period holdout
+  metrics, and the next-session estimate are calculated at runtime for the
+  selected ticker and date range.
+- **Saved notebook reference:** the recorded RELIANCE.NS results are MAE
+  ₹12.40, RMSE ₹16.45, and R² 0.978 for Linear Regression; the last-close
+  baseline scored MAE ₹12.39, RMSE ₹16.40, and R² 0.978. The saved forecast was
+  ₹1,562.20 as of 2025-12-31. These are historical notebook outputs, not
+  current predictions or guaranteed future performance.
+
+Yahoo Finance's auto-adjusted `Close` is used as the adjusted closing price.
+Prices and error metrics are in the quote currency returned for the ticker;
+the app does not convert currencies.
 
 ## Disclaimer
 
-For educational purposes only; not investment advice. A historical holdout result does not guarantee future performance.
+For educational purposes only. Predictions are not financial advice, not a
+recommendation to buy or sell, and are not a guarantee of future performance.
